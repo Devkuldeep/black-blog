@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.nitro — Projects</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      background-color: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 40px;
+    }
+
+    .nav-links li a {
+      color: #a1a1a1;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active { color: #ffffff; }
+
+    .nav-links li a.cta {
+      color: #22c55e;
+      font-weight: 500;
+    }
+
+    .nav-links li a.cta:hover { color: #4ade80; }
+
+    .navbar-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #2a2a2a 15%, #2a2a2a 85%, transparent);
+    }
+
+    /* ── Page Wrapper ── */
+    .page-wrapper {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 70px;
+    }
+
+    /* ── Grid Overlay ── */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1400px;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      padding: 0 70px;
+    }
+
+    .grid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .grid-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: #141414;
+    }
+
+    .grid-line-v:nth-child(1) { left: 0; }
+    .grid-line-v:nth-child(2) { left: 20%; }
+    .grid-line-v:nth-child(3) { left: 40%; }
+    .grid-line-v:nth-child(4) { left: 60%; }
+    .grid-line-v:nth-child(5) { left: 80%; }
+    .grid-line-v:nth-child(6) { left: 100%; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 600;
+      letter-spacing: -2px;
+      margin-bottom: 30px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(22px, 2.8vw, 32px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      max-width: 520px;
+      margin-bottom: 60px;
+    }
+
+    .hero-divider {
+      width: 100%;
+      height: 1px;
+      background-color: #1e1e1e;
+    }
+
+    /* ── Clients Section ── */
+    .clients-section {
+      padding: 50px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #555555;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .section-header-line {
+      flex: 1;
+      height: 1px;
+      background-color: #1e1e1e;
+    }
+
+    .clients-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px 0;
+      padding: 10px 0 40px;
+    }
+
+    .client-logo {
+      flex: 0 0 12.5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      color: #444444;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.4;
+      transition: opacity 0.3s ease;
+    }
+
+    .client-logo:hover { opacity: 0.8; }
+
+    .client-logo svg {
+      width: 28px;
+      height: 28px;
+      fill: #444444;
+    }
+
+    .client-logo-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #555;
+    }
+
+    /* ── Projects Section ── */
+    .projects-section {
+      padding: 30px 0 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Project Card ── */
+    .project-card {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 70px;
+    }
+
+    .card-visual {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4 / 3;
+    }
+
+    .card-visual-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Card top bar */
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-year {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: rgba(0,0,0,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .card-category {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: rgba(0,0,0,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .card-name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-name {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #000000;
+    }
+
+    .card-arrow {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000000;
+      font-size: 20px;
+    }
+
+    .card-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .card-thumbnail {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-thumbnail-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Mock phone/device inside card */
+    .device-mock {
+      width: 40%;
+      max-width: 160px;
+      aspect-ratio: 9 / 18;
+      border-radius: 16px;
+      background-color: #111111;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .device-mock .device-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      letter-spacing: 1px;
+    }
+
+    .device-mock-laptop {
+      width: 65%;
+      max-width: 260px;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
+      background-color: #111111;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .device-mock-laptop .device-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #555;
+      letter-spacing: 1px;
+    }
+
+    .device-mock-bag {
+      width: 55%;
+      max-width: 200px;
+      aspect-ratio: 3 / 4;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.15);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .device-mock-bag .device-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(0,0,0,0.6);
+      letter-spacing: 1px;
+    }
+
+    /* Card color variants */
+    .card-orange {
+      background: linear-gradient(145deg, #e8520e 0%, #d44a0a 50%, #c24008 100%);
+    }
+    .card-orange .card-year,
+    .card-orange .card-category { color: rgba(0,0,0,0.45); }
+    .card-orange .card-name { color: #000000; }
+
+    .card-blue {
+      background: linear-gradient(145deg, #1a6b8a 0%, #1a8aaa 50%, #15789a 100%);
+    }
+    .card-blue .card-year,
+    .card-blue .card-category { color: rgba(255,255,255,0.4); }
+    .card-blue .card-name { color: #ffffff; }
+    .card-blue .card-arrow { color: #ffffff; }
+
+    .card-dark {
+      background: linear-gradient(145deg, #151515 0%, #1a1a1a 50%, #111111 100%);
+      border: 1px solid #222;
+    }
+    .card-dark .card-year,
+    .card-dark .card-category { color: rgba(255,255,255,0.3); }
+    .card-dark .card-name { color: #ffffff; }
+    .card-dark .card-arrow { color: #ffffff; }
+
+    .card-yellow {
+      background: linear-gradient(145deg, #d4a810 0%, #e8b814 50%, #cca010 100%);
+    }
+    .card-yellow .card-year,
+    .card-yellow .card-category { color: rgba(0,0,0,0.4); }
+    .card-yellow .card-name { color: #000000; }
+
+    .card-gray {
+      background: linear-gradient(145deg, #1a1a1a 0%, #222222 50%, #181818 100%);
+      border: 1px solid #2a2a2a;
+    }
+    .card-gray .card-year,
+    .card-gray .card-category { color: rgba(255,255,255,0.3); }
+    .card-gray .card-name { color: #ffffff; }
+    .card-gray .card-arrow { color: #ffffff; }
+
+    /* Green accent line on dark cards */
+    .card-dark .card-thumbnail-inner::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      right: 30%;
+      width: 2px;
+      height: 50%;
+      background: #22c55e;
+      border-radius: 1px;
+      opacity: 0.6;
+      transform: rotate(-20deg);
+    }
+
+    /* ── Card Description (right side) ── */
+    .card-info {
+      padding-top: 20px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #666666;
+      margin-bottom: 20px;
+      max-width: 240px;
+    }
+
+    .card-tags {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: #444444;
+      letter-spacing: 0.5px;
+    }
+
+    /* alternating layout - info on different sides */
+    .project-card.alt .card-info {
+      order: -1;
+      text-align: right;
+    }
+
+    .project-card.alt .card-info .card-desc {
+      margin-left: auto;
+    }
+
+    /* ── Section Divider ── */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background-color: #141414;
+      margin: 20px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Contact Section ── */
+    .contact-section {
+      position: relative;
+      z-index: 1;
+      padding: 60px 0 40px;
+    }
+
+    .contact-text {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -1px;
+      color: #ffffff;
+      max-width: 550px;
+      margin-bottom: 50px;
+    }
+
+    /* ── CTA Buttons ── */
+    .btn-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+
+    .btn-outlined {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 50px;
+      border: 1px solid #2a2a2a;
+      background: transparent;
+      color: #a1a1a1;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-outlined .arrow {
+      transform: rotate(-45deg);
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .btn-outlined:hover {
+      border-color: #444;
+      color: #ffffff;
+    }
+
+    /* ── Crosshair ── */
+    .crosshair {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      z-index: 3;
+      bottom: 20px;
+      right: 0;
+    }
+
+    .crosshair svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 24px 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-brand {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #555555;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .footer-links li a {
+      color: #555555;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links li a:hover { color: #ffffff; }
+    .footer-links li a.footer-cta { color: #22c55e; }
+    .footer-links li a.footer-cta:hover { color: #4ade80; }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-socials a {
+      color: #555555;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-socials a:hover { color: #ffffff; }
+    .footer-socials svg { width: 18px; height: 18px; }
+
+    /* ── Hover on cards ── */
+    .card-visual {
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-visual:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">.nitro</a>
+      <ul class="nav-links">
+        <li><a href="#" class="active">projects</a></li>
+        <li><a href="#">about</a></li>
+        <li><a href="#">notes</a></li>
+        <li><a href="#">contact</a></li>
+        <li><a href="#" class="cta">get template</a></li>
+      </ul>
+    </div>
+    <div class="navbar-line"></div>
+  </nav>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay">
+    <div class="grid-inner">
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">projects</h1>
+      <p class="hero-subtitle">I help startups and series A—D teams to establish a strong connection between their product and customers</p>
+      <div class="hero-divider"></div>
+    </section>
+
+    <!-- Clients -->
+    <section class="clients-section">
+      <div class="section-header">
+        <span class="section-label">.clients</span>
+        <div class="section-header-line"></div>
+      </div>
+      <div class="clients-grid">
+        <div class="client-logo"><span class="client-logo-text">OF</span></div>
+        <div class="client-logo"><span class="client-logo-text">VISO<br>CLONE</span></div>
+        <div class="client-logo"><span class="client-logo-text">LOOM</span></div>
+        <div class="client-logo"><span class="client-logo-text">SKYLINK</span></div>
+        <div class="client-logo"><span class="client-logo-text">///</span></div>
+        <div class="client-logo"><span class="client-logo-text">BASE</span></div>
+        <div class="client-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+        </div>
+        <div class="client-logo">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="projects-section">
+
+      <!-- Project 1 - Bizz Buzz -->
+      <div class="project-card">
+        <div class="card-visual card-orange">
+          <div class="card-visual-inner">
+            <div class="card-top">
+              <span class="card-year">2022</span>
+              <span class="card-category">Personal Project</span>
+            </div>
+            <div class="card-name-row">
+              <span class="card-name">bizz buzz</span>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </div>
+            </div>
+            <div class="card-thumbnail">
+              <div class="card-thumbnail-inner">
+                <div class="device-mock">
+                  <span class="device-label">.nitro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <p class="card-desc">A social media platform for entrepreneurs to network and collaborate.</p>
+          <span class="card-tags">.social .network</span>
+        </div>
+      </div>
+
+      <!-- Project 2 - Aquaflow -->
+      <div class="project-card alt">
+        <div class="card-visual card-blue">
+          <div class="card-visual-inner">
+            <div class="card-top">
+              <span class="card-year">2023</span>
+              <span class="card-category">Branding and Identity</span>
+            </div>
+            <div class="card-name-row">
+              <span class="card-name">aquaflow</span>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </div>
+            </div>
+            <div class="card-thumbnail">
+              <div class="card-thumbnail-inner">
+                <div class="device-mock-laptop">
+                  <span class="device-label">.nitro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <p class="card-desc">A bottled water delivery service that sources water from the purest mountain streams.</p>
+          <span class="card-tags">.branding .water</span>
+        </div>
+      </div>
+
+      <!-- Project 3 - Snackify -->
+      <div class="project-card">
+        <div class="card-visual card-dark">
+          <div class="card-visual-inner">
+            <div class="card-top">
+              <span class="card-year">2023</span>
+              <span class="card-category">UI/UX</span>
+            </div>
+            <div class="card-name-row">
+              <span class="card-name">snackify</span>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </div>
+            </div>
+            <div class="card-thumbnail">
+              <div class="card-thumbnail-inner">
+                <div class="device-mock-laptop">
+                  <span class="device-label">.nitro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <p class="card-desc">A healthy snack subscription box with personalized recommendations.</p>
+          <span class="card-tags">.product .design</span>
+        </div>
+      </div>
+
+      <!-- Project 4 - Zengo -->
+      <div class="project-card alt">
+        <div class="card-visual card-yellow">
+          <div class="card-visual-inner">
+            <div class="card-top">
+              <span class="card-year">2023</span>
+              <span class="card-category">Personal Project</span>
+            </div>
+            <div class="card-name-row">
+              <span class="card-name">zengo</span>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </div>
+            </div>
+            <div class="card-thumbnail">
+              <div class="card-thumbnail-inner">
+                <div class="device-mock-bag">
+                  <span class="device-label">.nitro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <p class="card-desc">A meditation app that uses AI to customize guided practice and track your progress.</p>
+          <span class="card-tags">.mobile .app</span>
+        </div>
+      </div>
+
+      <!-- Project 5 - Roverride -->
+      <div class="project-card">
+        <div class="card-visual card-gray">
+          <div class="card-visual-inner">
+            <div class="card-top">
+              <span class="card-year">2023</span>
+              <span class="card-category">Branding and Identity</span>
+            </div>
+            <div class="card-name-row">
+              <span class="card-name">roverride</span>
+              <div class="card-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </div>
+            </div>
+            <div class="card-thumbnail">
+              <div class="card-thumbnail-inner">
+                <div class="device-mock">
+                  <span class="device-label">.nitro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <p class="card-desc">A modern ride-sharing platform with sustainable electric vehicle fleet integration.</p>
+          <span class="card-tags">.branding .identity</span>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Contact / Say Hello -->
+    <section class="contact-section">
+      <div class="section-header">
+        <span class="section-label">.say hello</span>
+        <div class="section-header-line"></div>
+      </div>
+
+      <p class="contact-text">
+        i'm open for freelance projects, feel free
+        to email me to see how can we
+        collaborate
+      </p>
+
+      <div class="btn-wrapper">
+        <a href="#" class="btn-outlined">contact me <span class="arrow">↗</span></a>
+      </div>
+
+      <div class="crosshair">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="12" stroke="#444444" stroke-width="1"/>
+          <line x1="20" y1="0" x2="20" y2="10" stroke="#444444" stroke-width="1"/>
+          <line x1="20" y1="30" x2="20" y2="40" stroke="#444444" stroke-width="1"/>
+          <line x1="0" y1="20" x2="10" y2="20" stroke="#444444" stroke-width="1"/>
+          <line x1="30" y1="20" x2="40" y2="20" stroke="#444444" stroke-width="1"/>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="#" class="footer-brand">easyfast.design</a>
+    <ul class="footer-links">
+      <li><a href="#">projects</a></li>
+      <li><a href="#">about</a></li>
+      <li><a href="#">notes</a></li>
+      <li><a href="#">contact</a></li>
+      <li><a href="#" class="footer-cta">get template</a></li>
+    </ul>
+    <div class="footer-socials">
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+    </div>
+  </footer>
+
+</body>
+</html>

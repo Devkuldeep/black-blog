@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.nitro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Top Bar ── */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+    }
+
+    .top-bar .greeting {
+      color: #777777;
+    }
+
+    .top-bar .status {
+      color: #777777;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-bar .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      width: 100%;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 40px;
+    }
+
+    .nav-links li a {
+      color: #a1a1a1;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links li a.cta {
+      color: #22c55e;
+      font-weight: 500;
+    }
+
+    .nav-links li a.cta:hover {
+      color: #4ade80;
+    }
+
+    .navbar-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #2a2a2a 15%, #2a2a2a 85%, transparent);
+    }
+
+    /* ── Hero Section ── */
+    .hero {
+      position: relative;
+      padding: 80px 40px 120px;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(60px, 8.5vw, 140px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: -3px;
+      color: #ffffff;
+      max-width: 1100px;
+    }
+
+    /* ── Grid Overlay ── */
+    .grid-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .grid-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: #1a1a1a;
+    }
+
+    .grid-line-v:nth-child(1) { left: 20%; }
+    .grid-line-v:nth-child(2) { left: 40%; }
+    .grid-line-v:nth-child(3) { left: 60%; }
+    .grid-line-v:nth-child(4) { left: 75%; }
+    .grid-line-v:nth-child(5) { left: 100%; }
+
+    .grid-line-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #1a1a1a;
+    }
+
+    .grid-line-h:nth-child(6) { bottom: 0; }
+
+    /* ── Crosshair ── */
+    .crosshair {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      width: 40px;
+      height: 40px;
+      z-index: 3;
+    }
+
+    .crosshair svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── Stack Cards Section ── */
+    .stack-section {
+      position: relative;
+      padding: 0 40px;
+    }
+
+    .stack-container {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .stack-card-wrapper {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stack-card {
+      width: 100%;
+      height: 85vh;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background-color: #111111;
+      border: 1px solid #1e1e1e;
+      transition: transform 0.1s linear;
+    }
+
+    .stack-card-wrapper:nth-child(1) .stack-card { background-color: #0f0f0f; }
+    .stack-card-wrapper:nth-child(2) .stack-card { background-color: #111111; }
+    .stack-card-wrapper:nth-child(3) .stack-card { background-color: #131313; }
+    .stack-card-wrapper:nth-child(4) .stack-card { background-color: #151515; }
+
+    .card-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.85;
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+    }
+
+    .card-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      color: #22c55e;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: -1px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      color: #777777;
+      max-width: 500px;
+      line-height: 1.5;
+    }
+
+    /* card placeholder visuals */
+    .card-visual {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card-visual-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+    }
+
+    .card-visual-grid .v-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: #333;
+    }
+    .card-visual-grid .v-line:nth-child(1) { left: 25%; }
+    .card-visual-grid .v-line:nth-child(2) { left: 50%; }
+    .card-visual-grid .v-line:nth-child(3) { left: 75%; }
+
+    .card-visual-grid .h-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background-color: #333;
+    }
+    .card-visual-grid .h-line:nth-child(4) { top: 33%; }
+    .card-visual-grid .h-line:nth-child(5) { top: 66%; }
+
+    .card-visual-circle {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 1px solid #222;
+      position: relative;
+    }
+
+    .card-visual-circle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 1px solid #222;
+      transform: translate(-50%, -50%);
+    }
+
+    .card-visual-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #22c55e;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Spacer at the end */
+    .end-spacer {
+      height: 50vh;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span class="greeting">Hey, I'm Nick</span>
+    <span class="status">
+      <span class="status-dot"></span>
+      available for new projects
+    </span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">.nitro</a>
+      <ul class="nav-links">
+        <li><a href="#">projects</a></li>
+        <li><a href="#">about</a></li>
+        <li><a href="#">notes</a></li>
+        <li><a href="#">contact</a></li>
+        <li><a href="#" class="cta">get template</a></li>
+      </ul>
+    </div>
+    <div class="navbar-line"></div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="grid-overlay">
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-h"></div>
+    </div>
+
+    <h1 class="hero-text">a product design partner with focus on software interfaces</h1>
+
+    <div class="crosshair">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="12" stroke="#555555" stroke-width="1"/>
+        <line x1="20" y1="0" x2="20" y2="10" stroke="#555555" stroke-width="1"/>
+        <line x1="20" y1="30" x2="20" y2="40" stroke="#555555" stroke-width="1"/>
+        <line x1="0" y1="20" x2="10" y2="20" stroke="#555555" stroke-width="1"/>
+        <line x1="30" y1="20" x2="40" y2="20" stroke="#555555" stroke-width="1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Stack Cards Section -->
+  <section class="stack-section">
+    <div class="stack-container">
+
+      <!-- Card 1 -->
+      <div class="stack-card-wrapper">
+        <div class="stack-card">
+          <div class="card-visual">
+            <div class="card-visual-grid">
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="h-line"></div>
+              <div class="h-line"></div>
+            </div>
+            <div class="card-visual-circle">
+              <div class="card-visual-dot"></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-label">01 — project</div>
+            <h2 class="card-title">Dashboard Platform</h2>
+            <p class="card-desc">A comprehensive analytics dashboard built for enterprise-level data visualization and monitoring.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="stack-card-wrapper">
+        <div class="stack-card">
+          <div class="card-visual">
+            <div class="card-visual-grid">
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="h-line"></div>
+              <div class="h-line"></div>
+            </div>
+            <div class="card-visual-circle">
+              <div class="card-visual-dot"></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-label">02 — project</div>
+            <h2 class="card-title">E-Commerce Redesign</h2>
+            <p class="card-desc">Complete redesign of a luxury brand's online shopping experience with focus on conversion.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="stack-card-wrapper">
+        <div class="stack-card">
+          <div class="card-visual">
+            <div class="card-visual-grid">
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="h-line"></div>
+              <div class="h-line"></div>
+            </div>
+            <div class="card-visual-circle">
+              <div class="card-visual-dot"></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-label">03 — project</div>
+            <h2 class="card-title">Mobile Banking App</h2>
+            <p class="card-desc">Intuitive mobile banking interface designed for seamless financial management on the go.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="stack-card-wrapper">
+        <div class="stack-card">
+          <div class="card-visual">
+            <div class="card-visual-grid">
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="v-line"></div>
+              <div class="h-line"></div>
+              <div class="h-line"></div>
+            </div>
+            <div class="card-visual-circle">
+              <div class="card-visual-dot"></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <div class="card-label">04 — project</div>
+            <h2 class="card-title">SaaS Landing Page</h2>
+            <p class="card-desc">High-converting landing page for a B2B software product with interactive micro-animations.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="end-spacer"></div>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const cards = document.querySelectorAll('.stack-card-wrapper');
+    const totalCards = cards.length;
+
+    cards.forEach((wrapper, i) => {
+      const card = wrapper.querySelector('.stack-card');
+
+      if (i < totalCards - 1) {
+        const scaleValue = 1 - (totalCards - 1 - i) * 0.04;
+
+        ScrollTrigger.create({
+          trigger: wrapper,
+          start: 'top top',
+          end: 'bottom top',
+          pin: false,
+          onUpdate: (self) => {
+            const progress = self.progress;
+            gsap.set(card, {
+              scale: 1 - progress * 0.04,
+              filter: `brightness(${1 - progress * 0.3})`,
+            });
+          }
+        });
+
+        gsap.set(card, {
+          transformOrigin: 'center top'
+        });
+
+        ScrollTrigger.create({
+          trigger: wrapper,
+          start: 'top top',
+          endTrigger: cards[totalCards - 1],
+          end: 'top top',
+          pin: true,
+          pinSpacing: false,
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

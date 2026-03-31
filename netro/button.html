@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #3a3a3a;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 14px;
+      overflow: hidden;
+      width: 280px;
+      height: 64px;
+      border: 2.5px solid #c8f542;
+      background: transparent;
+    }
+
+    /* Dark sliding background that pushes green away */
+    .btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 100%;
+      background-color: #2e2e2e;
+      border-radius: 11px;
+      z-index: 1;
+      transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* Green fill that gets pushed out */
+    .btn::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: calc(100% - 56px);
+      height: 100%;
+      background-color: #c8f542;
+      z-index: 0;
+      transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .btn:hover::before {
+      width: 100%;
+    }
+
+    .btn:hover::after {
+      width: 0;
+    }
+
+    /* Arrow icon (left side, stays in dark box) */
+    .btn-arrow {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      transition: opacity 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .btn-arrow svg {
+      width: 20px;
+      height: 20px;
+      stroke: #ffffff;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Text label */
+    .btn-text {
+      position: absolute;
+      left: 72px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: #1a1a1a;
+      white-space: nowrap;
+      z-index: 2;
+      transition: color 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+                  left 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    /* Hover arrow on the right */
+    .btn-arrow-right {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s;
+    }
+
+    .btn-arrow-right svg {
+      width: 20px;
+      height: 20px;
+      stroke: #ffffff;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* ── Hover ── */
+    .btn:hover .btn-text {
+      color: #ffffff;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .btn:hover .btn-arrow {
+      opacity: 0;
+      transform: translateY(-50%) translateX(-10px);
+    }
+
+    .btn:hover .btn-arrow-right {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#" class="btn">
+    <div class="btn-arrow">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <span class="btn-text">Get Started</span>
+    <div class="btn-arrow-right">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+  </a>
+
+</body>
+</html>

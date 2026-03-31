@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>.nitro — About</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      background-color: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+    }
+    .logo {
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 40px;
+    }
+    .nav-links li a {
+      color: #a1a1a1;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 400;
+      transition: color 0.2s ease;
+    }
+    .nav-links li a:hover,
+    .nav-links li a.active { color: #fff; }
+    .nav-links li a.active { text-decoration: underline; text-underline-offset: 4px; }
+    .nav-links li a.cta { color: #22c55e; font-weight: 500; text-decoration: none; }
+    .nav-links li a.cta:hover { color: #4ade80; }
+    .navbar-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #2a2a2a 15%, #2a2a2a 85%, transparent);
+    }
+
+    /* ── Grid Overlay ── */
+    .grid-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1400px;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      padding: 0 70px;
+    }
+    .grid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .grid-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: #141414;
+    }
+    .grid-line-v:nth-child(1) { left: 0; }
+    .grid-line-v:nth-child(2) { left: 20%; }
+    .grid-line-v:nth-child(3) { left: 40%; }
+    .grid-line-v:nth-child(4) { left: 60%; }
+    .grid-line-v:nth-child(5) { left: 80%; }
+    .grid-line-v:nth-child(6) { left: 100%; }
+
+    /* ── Page Wrapper ── */
+    .page-wrapper {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 70px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 100px 0 50px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-title {
+      font-size: clamp(40px, 5vw, 60px);
+      font-weight: 600;
+      letter-spacing: -2px;
+      margin-bottom: 30px;
+    }
+    .hero-subtitle {
+      font-size: clamp(22px, 2.8vw, 34px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+      color: #fff;
+      max-width: 550px;
+      margin-bottom: 50px;
+    }
+
+    /* ── Stats Row ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid #1e1e1e;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-item {
+      padding: 30px 0;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background-color: #1e1e1e;
+    }
+    .stat-item:not(:first-child) {
+      padding-left: 40px;
+    }
+    .stat-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .stat-label-line {
+      display: inline-block;
+      width: 80%;
+      height: 1px;
+      background-color: #1e1e1e;
+      vertical-align: middle;
+      margin-left: 8px;
+    }
+    .stat-value {
+      font-size: 18px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    /* ── Bio Section ── */
+    .bio-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 80px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .bio-image {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      position: relative;
+    }
+    .bio-image-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #0e0e0e 0%, #1a1a1a 30%, #0e0e0e 70%);
+      position: relative;
+      overflow: hidden;
+    }
+    .bio-image-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 25%;
+      width: 50%;
+      height: 65%;
+      background: radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, transparent 70%);
+    }
+    .bio-image-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.006) 2px, rgba(255,255,255,0.006) 3px);
+    }
+    .bio-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 40px;
+    }
+    .bio-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    .bio-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #555;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .bio-header-line {
+      flex: 1;
+      height: 1px;
+      background-color: #1e1e1e;
+    }
+    .bio-text {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #ccc;
+      max-width: 440px;
+    }
+
+    /* ── Experience Section ── */
+    .experience-section {
+      padding: 40px 0 60px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 0;
+    }
+    .section-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #555;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .section-header-line {
+      flex: 1;
+      height: 1px;
+      background-color: #1e1e1e;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 200px 240px 1fr;
+      gap: 40px;
+      align-items: start;
+      padding: 30px 0;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    .exp-years {
+      font-size: 17px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .exp-company-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .exp-company {
+      font-size: 17px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+    .exp-role {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.5px;
+    }
+    .exp-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #666;
+      max-width: 350px;
+    }
+
+    /* ── Skills Section ── */
+    .skills-section {
+      padding: 60px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 60px;
+      padding-top: 30px;
+    }
+    .skill-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .skill-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    .skill-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .skill-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .skill-category {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.5px;
+    }
+    .skill-bar-wrapper {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-bar {
+      flex: 1;
+      height: 2px;
+      background-color: #1e1e1e;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 1px;
+    }
+    .skill-bar-fill.green { background-color: #22c55e; }
+    .skill-bar-fill.purple { background-color: #a855f7; }
+    .skill-bar-fill.blue { background-color: #3b82f6; }
+
+    /* ── Divider ── */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background-color: #141414;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Contact Section ── */
+    .contact-section {
+      position: relative;
+      z-index: 1;
+      padding: 70px 0 40px;
+    }
+    .contact-text {
+      font-size: clamp(26px, 3.2vw, 40px);
+      font-weight: 500;
+      line-height: 1.3;
+      letter-spacing: -1px;
+      color: #fff;
+      max-width: 550px;
+      margin-bottom: 50px;
+    }
+
+    /* ── CTA Button ── */
+    .btn-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    .btn-outlined {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 50px;
+      border: 1px solid #2a2a2a;
+      background: transparent;
+      color: #a1a1a1;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      letter-spacing: 0.5px;
+    }
+    .btn-outlined .arrow {
+      transform: rotate(-45deg);
+      display: inline-block;
+      font-size: 14px;
+    }
+    .btn-outlined:hover { border-color: #444; color: #fff; }
+
+    /* ── Crosshair ── */
+    .crosshair {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      z-index: 3;
+      bottom: 20px;
+      right: 0;
+    }
+    .crosshair svg { width: 100%; height: 100%; }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 24px 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .footer-brand {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      color: #555;
+      text-decoration: none;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 30px;
+    }
+    .footer-links li a {
+      color: #555;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s ease;
+    }
+    .footer-links li a:hover { color: #fff; }
+    .footer-links li a.footer-cta { color: #22c55e; }
+    .footer-links li a.footer-cta:hover { color: #4ade80; }
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-socials a {
+      color: #555;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+    }
+    .footer-socials a:hover { color: #fff; }
+    .footer-socials svg { width: 18px; height: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="logo">.nitro</a>
+      <ul class="nav-links">
+        <li><a href="#">projects</a></li>
+        <li><a href="#" class="active">about</a></li>
+        <li><a href="#">notes</a></li>
+        <li><a href="#">contact</a></li>
+        <li><a href="#" class="cta">get template</a></li>
+      </ul>
+    </div>
+    <div class="navbar-line"></div>
+  </nav>
+
+  <!-- Grid -->
+  <div class="grid-overlay">
+    <div class="grid-inner">
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+      <div class="grid-line-v"></div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero-title">about</h1>
+      <p class="hero-subtitle">i'm a designer, maker, nomad, and coffee lover obsessed with the world of digital</p>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-label">experience <span class="stat-label-line"></span></div>
+        <div class="stat-value">12 years</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">location <span class="stat-label-line"></span></div>
+        <div class="stat-value">Palo Alto (PST)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">for new projects <span class="stat-label-line"></span></div>
+        <div class="stat-value">Available</div>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <section class="bio-section">
+      <div class="bio-image">
+        <div class="bio-image-placeholder"></div>
+      </div>
+      <div class="bio-right">
+        <div class="bio-header">
+          <span class="bio-label">.me/bio</span>
+          <div class="bio-header-line"></div>
+        </div>
+        <p class="bio-text">
+          my craft is building experiences that bring value to people and celebrate function over form. let's hide the ego and give some freedom to creativity and make the first small step changing the world to a better place
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="experience-section">
+      <div class="section-header">
+        <span class="section-label">.work experience</span>
+        <div class="section-header-line"></div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2021 — Now</div>
+        <div class="exp-company-info">
+          <div class="exp-company">LMN Technologies</div>
+          <div class="exp-role">Principal Product Designer</div>
+        </div>
+        <div class="exp-desc">Spearhead the design direction and strategy for a range of cutting-edge products.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2019 — 2021</div>
+        <div class="exp-company-info">
+          <div class="exp-company">EFG Solutions</div>
+          <div class="exp-role">Product Design Manager</div>
+        </div>
+        <div class="exp-desc">Managed a team of designers and coordinated design projects across multiple products.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2017— 2019</div>
+        <div class="exp-company-info">
+          <div class="exp-company">POR Innovations</div>
+          <div class="exp-role">Lead Product Designer</div>
+        </div>
+        <div class="exp-desc">Oversaw the entire product design lifecycle from concept to production.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2015 — 2017</div>
+        <div class="exp-company-info">
+          <div class="exp-company">XYZ Design Studio</div>
+          <div class="exp-role">Senior Product Designer</div>
+        </div>
+        <div class="exp-desc">Led a team of designers in creating visually appealing and functional product designs.</div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-years">2012 — 2015</div>
+        <div class="exp-company-info">
+          <div class="exp-company">ABC Corporation</div>
+          <div class="exp-role">Product Designer</div>
+        </div>
+        <div class="exp-desc">Collaborated with cross-functional teams to design and develop innovative products.</div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills-section">
+      <div class="section-header">
+        <span class="section-label">.stack</span>
+        <div class="section-header-line"></div>
+      </div>
+
+      <div class="skills-grid">
+        <!-- Framer -->
+        <div class="skill-item">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 0h16v8H12l8 8H12v8l-8-8V0z"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Framer</div>
+            <div class="skill-category">web . design</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill green" style="width: 85%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Procreate -->
+        <div class="skill-item">
+          <div class="skill-icon" style="background-color: #1a1a2e;">
+            <svg viewBox="0 0 24 24" fill="#a855f7"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Procreate</div>
+            <div class="skill-category">illustration</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill purple" style="width: 70%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Figma -->
+        <div class="skill-item">
+          <div class="skill-icon" style="background-color: #1a1a2e;">
+            <svg viewBox="0 0 24 24" fill="#a855f7"><path d="M8 24c2.2 0 4-1.8 4-4v-4H8c-2.2 0-4 1.8-4 4s1.8 4 4 4zm0-24C5.8 0 4 1.8 4 4s1.8 4 4 4h4V4c0-2.2-1.8-4-4-4zm0 8C5.8 8 4 9.8 4 12s1.8 4 4 4h4V8H8zm8-8h-4v8h4c2.2 0 4-1.8 4-4s-1.8-4-4-4zm0 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Figma</div>
+            <div class="skill-category">product . design</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill purple" style="width: 92%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notion -->
+        <div class="skill-item">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/><text x="12" y="15" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">N</text></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Notion</div>
+            <div class="skill-category">productivity</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill green" style="width: 80%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PSN -->
+        <div class="skill-item">
+          <div class="skill-icon" style="background-color: #111828;">
+            <svg viewBox="0 0 24 24" fill="#3b82f6"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">PSN</div>
+            <div class="skill-category">5+</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill blue" style="width: 65%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zapier -->
+        <div class="skill-item">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l2.4 7.2H22l-6 4.4 2.4 7.2L12 16.4l-6 4.4 2.4-7.2-6-4.4h7.6z" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Zapier</div>
+            <div class="skill-category">automated tool</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill green" style="width: 60%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SoundCloud -->
+        <div class="skill-item">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><path d="M1 18V11h2v7H1zm3-4v4h2v-4H4zm3-2v6h2v-6H7zm3-1v7h2v-7h-2zm3 2v5h2v-5h-2zm5-3c-1.1 0-2.1.4-2.8 1.1-.5-.1-1-.2-1.2-.2v8h7c1.7 0 3-1.3 3-3s-1.3-3-3-3z"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">SoundCloud</div>
+            <div class="skill-category">podcasting</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill green" style="width: 55%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swift -->
+        <div class="skill-item">
+          <div class="skill-icon" style="background-color: #1a1a2e;">
+            <svg viewBox="0 0 24 24" fill="#a855f7"><path d="M20.3 14.7c.1-.3.2-.5.2-.8 0-2.5-2-4.6-4.6-4.6-.5 0-1 .1-1.4.2C13.7 7.3 11.5 6 9 6c-3.9 0-7 3.1-7 7s3.1 7 7 7h10.6c1.9 0 3.4-1.5 3.4-3.4 0-1-.4-1.9-1.1-2.5l-1.6.6z"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Swift</div>
+            <div class="skill-category">development</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill purple" style="width: 50%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mailchimp -->
+        <div class="skill-item">
+          <div class="skill-icon">
+            <svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="1.5"/><path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">Mailchimp</div>
+            <div class="skill-category">email . marketing</div>
+            <div class="skill-bar-wrapper">
+              <div class="skill-bar"><div class="skill-bar-fill green" style="width: 72%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Contact -->
+    <section class="contact-section">
+      <div class="section-header">
+        <span class="section-label">.say hello</span>
+        <div class="section-header-line"></div>
+      </div>
+
+      <p class="contact-text">
+        i'm open for freelance projects, feel free
+        to email me to see how can we
+        collaborate
+      </p>
+
+      <div class="btn-wrapper">
+        <a href="#" class="btn-outlined">contact me <span class="arrow">↗</span></a>
+      </div>
+
+      <div class="crosshair">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="12" stroke="#444" stroke-width="1"/>
+          <line x1="20" y1="0" x2="20" y2="10" stroke="#444" stroke-width="1"/>
+          <line x1="20" y1="30" x2="20" y2="40" stroke="#444" stroke-width="1"/>
+          <line x1="0" y1="20" x2="10" y2="20" stroke="#444" stroke-width="1"/>
+          <line x1="30" y1="20" x2="40" y2="20" stroke="#444" stroke-width="1"/>
+        </svg>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a href="#" class="footer-brand">easyfast.design</a>
+    <ul class="footer-links">
+      <li><a href="#">projects</a></li>
+      <li><a href="#">about</a></li>
+      <li><a href="#">notes</a></li>
+      <li><a href="#">contact</a></li>
+      <li><a href="#" class="footer-cta">get template</a></li>
+    </ul>
+    <div class="footer-socials">
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z"/></svg></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a>
+    </div>
+  </footer>
+
+</body>
+</html>
